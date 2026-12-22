@@ -897,6 +897,42 @@
   .fmt-count{font-family:var(--font-sub);font-size:.95rem;letter-spacing:.08em;color:var(--muted);min-width:64px;text-align:center;}
   @media (max-width:640px){.fmt-stage{--cw:min(68vw,270px);}.fmt-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;margin-left:-4px;margin-right:-4px;scrollbar-width:none;}.fmt-tabs button{flex:0 0 auto;}}
   @media (prefers-reduced-motion:reduce){.fmt-item{transition:none;}}
+
+  /* ============ POSTS ESTILO INSTAGRAM ============ */
+  .igp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:8px 0 22px;padding-top:40px;border-top:1px solid var(--line);}
+  .igp-head h3{font-size:clamp(1.5rem,2.2vw,2rem);text-transform:uppercase;color:var(--paper);}
+  .igp-head p{color:var(--paper-dim);max-width:52ch;font-size:.95rem;}
+  .igp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:72px;}
+  .igp{background:#000;border:1px solid #262626;border-radius:10px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#f5f5f5;}
+  .igp-h{display:flex;align-items:center;gap:10px;padding:10px 12px;}
+  .igp-h img{width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;box-shadow:0 0 0 2px #000,0 0 0 4px #d6249f;}
+  .igp-h div{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0;}
+  .igp-h b{font-size:.86rem;font-weight:600;}
+  .igp-h span{font-size:.74rem;color:#a8a8a8;}
+  .igp-h a{color:#f5f5f5;text-decoration:none;font-size:1rem;opacity:.8;}
+  .igp-media{position:relative;aspect-ratio:4/5;background:#111;overflow:hidden;}
+  .igp-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .igp-track::-webkit-scrollbar{display:none;}
+  .igp-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;}
+  .igp-prev,.igp-next{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#111;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:opacity .2s;}
+  .igp-prev{left:10px;}.igp-next{right:10px;}
+  .igp-prev[disabled],.igp-next[disabled]{opacity:0;pointer-events:none;}
+  .igp-n{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:999px;}
+  .igp-bar{display:flex;align-items:center;padding:10px 12px 4px;}
+  .igp-ic{display:flex;gap:14px;flex:1;}
+  .igp-ic.igp-r{justify-content:flex-end;}
+  .igp-ic svg{width:24px;height:24px;fill:none;stroke:#f5f5f5;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+  .igp-dots{display:flex;gap:4px;justify-content:center;}
+  .igp-dots i{width:6px;height:6px;border-radius:50%;background:#555;transition:background .2s;}
+  .igp-dots i.on{background:#0095f6;}
+  .igp-txt{padding:4px 12px 14px;font-size:.84rem;line-height:1.45;color:#a8a8a8;}
+  .igp-txt>b{color:#f5f5f5;font-weight:600;}
+  .igp-txt p{margin-top:6px;color:#f5f5f5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .igp-txt p b{font-weight:600;}
+  .igp-txt time{display:block;margin-top:8px;font-size:.66rem;letter-spacing:.04em;color:#8e8e8e;}
+  @media (max-width:980px){.igp-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:640px){.igp-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-28px;margin-right:-28px;padding:0 28px 8px;scrollbar-width:none;}
+    .igp{flex:0 0 84%;scroll-snap-align:center;}}
   @media (max-width:640px){
     section{padding:72px 0;}
     .section-head{margin-bottom:36px;}
@@ -1183,12 +1219,12 @@
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow"><span class="num">05</span> Contenido de alto impacto</div>
-      <h2>Seis formatos de alto impacto, con piezas reales.</h2>
-      <p class="lede">433 piezas de contenido en el último período (+162%), con más del 60% de apariciones de marca. Elige un formato y mira cada pieza tal como se publicó, con sus resultados reales.</p>
+      <h2>Video, diseño y fotografía de alto impacto, con piezas reales.</h2>
+      <p class="lede">433 piezas de contenido en el último período (+162%), con más del 60% de apariciones de marca. Cada pieza se muestra tal como se publicó, con sus resultados reales.</p>
     </div>
 
     <div class="fmt reveal" aria-roledescription="carrusel">
-      <div class="fmt-tabs" role="tablist"><button type="button" data-f="Video dinámico">Video dinámico</button><button type="button" data-f="Cobertura en tiempo real">Cobertura en tiempo real</button><button type="button" data-f="Storytelling">Storytelling</button><button type="button" data-f="Diseño gráfico">Diseño gráfico</button><button type="button" data-f="Fotografía">Fotografía</button><button type="button" data-f="Contenido de marca">Contenido de marca</button></div>
+      <div class="fmt-tabs" role="tablist"><button type="button" data-f="Video dinámico">Video dinámico</button><button type="button" data-f="Cobertura en tiempo real">Cobertura en tiempo real</button><button type="button" data-f="Storytelling">Storytelling</button><button type="button" data-f="Contenido de marca">Contenido de marca</button></div>
       <div class="fmt-stage">
       <div class="fmt-item" data-f="Video dinámico" data-k="v" data-start="5" style="--i:0">
         <video muted playsinline preload="none" poster="img/fmt/DZLvMutpJzJ.jpg" data-src="videos/DZLvMutpJzJ.mp4"></video>
@@ -1226,42 +1262,6 @@
         <div class="fmt-cap"><div class="fmt-t">La meta es la Triple Corona</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>14.212</b> reproducciones<a href="https://www.instagram.com/p/DWHePZqiOEg/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
         <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
       </div>
-      <div class="fmt-item" data-f="Diseño gráfico" data-k="i" style="--i:6">
-        <img class="fmt-bgimg" src="img/fmt/DR_ExmCjb7E_0.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DR_ExmCjb7E_0.jpg" alt="¡Campeones GT Challenge 2025!" loading="lazy">
-        <span class="fmt-tag">Diseño gráfico</span>
-        <div class="fmt-cap"><div class="fmt-t">¡Campeones GT Challenge 2025!</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>2.282</b> me gusta<a href="https://www.instagram.com/p/DR_ExmCjb7E/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
-        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
-      </div>
-      <div class="fmt-item" data-f="Diseño gráfico" data-k="i" style="--i:7">
-        <img class="fmt-bgimg" src="img/fmt/DQA-ZUuDB3M_0.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DQA-ZUuDB3M_0.jpg" alt="Winners: victoria en El Jabalí" loading="lazy">
-        <span class="fmt-tag">Diseño gráfico</span>
-        <div class="fmt-cap"><div class="fmt-t">Winners: victoria en El Jabalí</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>3.146</b> me gusta<a href="https://www.instagram.com/p/DQA-ZUuDB3M/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
-        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
-      </div>
-      <div class="fmt-item" data-f="Diseño gráfico" data-k="i" style="--i:8">
-        <img class="fmt-bgimg" src="img/fmt/DRlSxYwjL8K_0.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DRlSxYwjL8K_0.jpg" alt="Previa de la gran final en Costa Rica" loading="lazy">
-        <span class="fmt-tag">Diseño gráfico</span>
-        <div class="fmt-cap"><div class="fmt-t">Previa de la gran final en Costa Rica</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>608</b> me gusta<a href="https://www.instagram.com/p/DRlSxYwjL8K/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
-        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
-      </div>
-      <div class="fmt-item" data-f="Diseño gráfico" data-k="i" style="--i:9">
-        <img class="fmt-bgimg" src="img/fmt/DVe_18ljmu9_0.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DVe_18ljmu9_0.jpg" alt="Lanzamiento de la temporada 2026" loading="lazy">
-        <span class="fmt-tag">Diseño gráfico</span>
-        <div class="fmt-cap"><div class="fmt-t">Lanzamiento de la temporada 2026</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>410</b> me gusta<a href="https://www.instagram.com/p/DVe_18ljmu9/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
-        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
-      </div>
-      <div class="fmt-item" data-f="Fotografía" data-k="i" style="--i:10">
-        <img class="fmt-bgimg" src="img/reels/DY57zByjU_i.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/reels/DY57zByjU_i.jpg" alt="Recta final rumbo a los 500 km de Panamá" loading="lazy">
-        <span class="fmt-tag">Fotografía</span>
-        <div class="fmt-cap"><div class="fmt-t">Recta final rumbo a los 500 km de Panamá</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>258</b> me gusta<a href="https://www.instagram.com/p/DY57zByjU_i/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
-        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
-      </div>
-      <div class="fmt-item" data-f="Fotografía" data-k="i" style="--i:11">
-        <img class="fmt-bgimg" src="img/fmt/DR-QcMLiWgq_1.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DR-QcMLiWgq_1.jpg" alt="Arrancan las 3 Horas de Costa Rica" loading="lazy">
-        <span class="fmt-tag">Fotografía</span>
-        <div class="fmt-cap"><div class="fmt-t">Arrancan las 3 Horas de Costa Rica</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>271</b> me gusta<a href="https://www.instagram.com/p/DR-QcMLiWgq/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
-        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
-      </div>
       <div class="fmt-item" data-f="Contenido de marca" data-k="v" style="--i:12">
         <video muted playsinline preload="none" poster="img/fmt/DdUPnRiJkr5_0.jpg" data-src="videos/fmt/DdUPnRiJkr5.mp4"></video>
         <span class="fmt-tag">Contenido de marca</span>
@@ -1276,6 +1276,67 @@
       </div>
       </div>
       <div class="fmt-nav"><button type="button" class="fmt-prev" aria-label="Anterior">‹</button><span class="fmt-count"></span><button type="button" class="fmt-next" aria-label="Siguiente">›</button></div>
+    </div>
+
+    <div class="igp-head reveal">
+      <h3>Diseño gráfico y fotografía</h3>
+      <p>Carruseles reales de @sebastianmerchan83. Usa las flechas para recorrer cada publicación, slide por slide.</p>
+    </div>
+    <div class="igp-grid reveal">
+      <article class="igp">
+        <header class="igp-h"><img src="img/logo_sm83.png" alt=""><div><b>sebastianmerchan83</b><span>GT Challenge de las Américas</span></div><a href="https://www.instagram.com/p/DR_ExmCjb7E/" target="_blank" rel="noopener" aria-label="Abrir en Instagram">↗</a></header>
+        <div class="igp-media"><div class="igp-track"><img src="img/igp/DR_ExmCjb7E_0.jpg" alt="Slide 1 de 9" loading="lazy"><img src="img/igp/DR_ExmCjb7E_1.jpg" alt="Slide 2 de 9" loading="lazy"><img src="img/igp/DR_ExmCjb7E_2.jpg" alt="Slide 3 de 9" loading="lazy"><img src="img/igp/DR_ExmCjb7E_3.jpg" alt="Slide 4 de 9" loading="lazy"><img src="img/igp/DR_ExmCjb7E_4.jpg" alt="Slide 5 de 9" loading="lazy"><img src="img/igp/DR_ExmCjb7E_5.jpg" alt="Slide 6 de 9" loading="lazy"><img src="img/igp/DR_ExmCjb7E_6.jpg" alt="Slide 7 de 9" loading="lazy"><img src="img/igp/DR_ExmCjb7E_7.jpg" alt="Slide 8 de 9" loading="lazy"><img src="img/igp/DR_ExmCjb7E_8.jpg" alt="Slide 9 de 9" loading="lazy"></div>
+          <button type="button" class="igp-prev" aria-label="Anterior">‹</button><button type="button" class="igp-next" aria-label="Siguiente">›</button><span class="igp-n">1/9</span></div>
+        <div class="igp-bar"><span class="igp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.1-6.6A8.4 8.4 0 0 1 20.5 11.5Zm0 0L21.5 20l-4-1.7"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.5M21.5 3 14.5 21l-4.5-6.5L3 10z"/></svg></span><span class="igp-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="igp-ic igp-r"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg></span></div>
+        <div class="igp-txt"><b>2.282 Me gusta</b> · 48 comentarios
+          <p><b>sebastianmerchan83</b> 🇪🇨 ¡CAMPEONES GT CHALLENGE 2025! 🏆 Conseguimos el objetivo final: un nuevo campeonato internacional para el automovilismo ecuatoriano gracias a todo el trabajo del AP Racing.</p>
+          <time>7 DE DICIEMBRE DE 2025</time></div>
+      </article>
+      <article class="igp">
+        <header class="igp-h"><img src="img/logo_sm83.png" alt=""><div><b>sebastianmerchan83</b><span>GT Challenge de las Américas</span></div><a href="https://www.instagram.com/p/DQA-ZUuDB3M/" target="_blank" rel="noopener" aria-label="Abrir en Instagram">↗</a></header>
+        <div class="igp-media"><div class="igp-track"><img src="img/igp/DQA-ZUuDB3M_0.jpg" alt="Slide 1 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_1.jpg" alt="Slide 2 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_2.jpg" alt="Slide 3 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_3.jpg" alt="Slide 4 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_4.jpg" alt="Slide 5 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_5.jpg" alt="Slide 6 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_6.jpg" alt="Slide 7 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_7.jpg" alt="Slide 8 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_8.jpg" alt="Slide 9 de 10" loading="lazy"><img src="img/igp/DQA-ZUuDB3M_9.jpg" alt="Slide 10 de 10" loading="lazy"></div>
+          <button type="button" class="igp-prev" aria-label="Anterior">‹</button><button type="button" class="igp-next" aria-label="Siguiente">›</button><span class="igp-n">1/10</span></div>
+        <div class="igp-bar"><span class="igp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.1-6.6A8.4 8.4 0 0 1 20.5 11.5Zm0 0L21.5 20l-4-1.7"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.5M21.5 3 14.5 21l-4.5-6.5L3 10z"/></svg></span><span class="igp-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="igp-ic igp-r"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg></span></div>
+        <div class="igp-txt"><b>3.146 Me gusta</b> · 33 comentarios
+          <p><b>sebastianmerchan83</b> 🏁 ¡Ganamos en El Jabalí! No hay pista más exigente, ni victoria más significativa: 1er lugar en la general y en la categoría GTS del GT Challenge de las Américas.</p>
+          <time>19 DE OCTUBRE DE 2025</time></div>
+      </article>
+      <article class="igp">
+        <header class="igp-h"><img src="img/logo_sm83.png" alt=""><div><b>sebastianmerchan83</b><span>GT Challenge de las Américas</span></div><a href="https://www.instagram.com/p/DRlSxYwjL8K/" target="_blank" rel="noopener" aria-label="Abrir en Instagram">↗</a></header>
+        <div class="igp-media"><div class="igp-track"><img src="img/igp/DRlSxYwjL8K_0.jpg" alt="Slide 1 de 2" loading="lazy"><img src="img/igp/DRlSxYwjL8K_1.jpg" alt="Slide 2 de 2" loading="lazy"></div>
+          <button type="button" class="igp-prev" aria-label="Anterior">‹</button><button type="button" class="igp-next" aria-label="Siguiente">›</button><span class="igp-n">1/2</span></div>
+        <div class="igp-bar"><span class="igp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.1-6.6A8.4 8.4 0 0 1 20.5 11.5Zm0 0L21.5 20l-4-1.7"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.5M21.5 3 14.5 21l-4.5-6.5L3 10z"/></svg></span><span class="igp-dots"><i></i><i></i></span><span class="igp-ic igp-r"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg></span></div>
+        <div class="igp-txt"><b>608 Me gusta</b> · 7 comentarios
+          <p><b>sebastianmerchan83</b> Llegamos a la final en Costa Rica 🇨🇷🏆 Estamos primeros en el campeonato con 2 puntos de ventaja y vamos a darlo todo por llevarnos el título.</p>
+          <time>27 DE NOVIEMBRE DE 2025</time></div>
+      </article>
+      <article class="igp">
+        <header class="igp-h"><img src="img/logo_sm83.png" alt=""><div><b>sebastianmerchan83</b><span>GT Challenge de las Américas</span></div><a href="https://www.instagram.com/p/DVe_18ljmu9/" target="_blank" rel="noopener" aria-label="Abrir en Instagram">↗</a></header>
+        <div class="igp-media"><div class="igp-track"><img src="img/igp/DVe_18ljmu9_0.jpg" alt="Slide 1 de 4" loading="lazy"><img src="img/igp/DVe_18ljmu9_1.jpg" alt="Slide 2 de 4" loading="lazy"><img src="img/igp/DVe_18ljmu9_2.jpg" alt="Slide 3 de 4" loading="lazy"><img src="img/igp/DVe_18ljmu9_3.jpg" alt="Slide 4 de 4" loading="lazy"></div>
+          <button type="button" class="igp-prev" aria-label="Anterior">‹</button><button type="button" class="igp-next" aria-label="Siguiente">›</button><span class="igp-n">1/4</span></div>
+        <div class="igp-bar"><span class="igp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.1-6.6A8.4 8.4 0 0 1 20.5 11.5Zm0 0L21.5 20l-4-1.7"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.5M21.5 3 14.5 21l-4.5-6.5L3 10z"/></svg></span><span class="igp-dots"><i></i><i></i><i></i><i></i></span><span class="igp-ic igp-r"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg></span></div>
+        <div class="igp-txt"><b>410 Me gusta</b> · 7 comentarios
+          <p><b>sebastianmerchan83</b> ¡EL “DREAM TEAM” ESTÁ LISTO PARA PANAMÁ! 🇵🇦🔥 Se confirma una de las duplas más potentes para la primera fecha del GT Challenge de las Américas.</p>
+          <time>4 DE MARZO DE 2026</time></div>
+      </article>
+      <article class="igp">
+        <header class="igp-h"><img src="img/logo_sm83.png" alt=""><div><b>sebastianmerchan83</b><span>GT Challenge de las Américas</span></div><a href="https://www.instagram.com/p/DZOwv7ajfQk/" target="_blank" rel="noopener" aria-label="Abrir en Instagram">↗</a></header>
+        <div class="igp-media"><div class="igp-track"><img src="img/igp/DZOwv7ajfQk_0.jpg" alt="Slide 1 de 4" loading="lazy"><img src="img/igp/DZOwv7ajfQk_1.jpg" alt="Slide 2 de 4" loading="lazy"><img src="img/igp/DZOwv7ajfQk_2.jpg" alt="Slide 3 de 4" loading="lazy"><img src="img/igp/DZOwv7ajfQk_3.jpg" alt="Slide 4 de 4" loading="lazy"></div>
+          <button type="button" class="igp-prev" aria-label="Anterior">‹</button><button type="button" class="igp-next" aria-label="Siguiente">›</button><span class="igp-n">1/4</span></div>
+        <div class="igp-bar"><span class="igp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.1-6.6A8.4 8.4 0 0 1 20.5 11.5Zm0 0L21.5 20l-4-1.7"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.5M21.5 3 14.5 21l-4.5-6.5L3 10z"/></svg></span><span class="igp-dots"><i></i><i></i><i></i><i></i></span><span class="igp-ic igp-r"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg></span></div>
+        <div class="igp-txt"><b>506 Me gusta</b> · 10 comentarios
+          <p><b>sebastianmerchan83</b> Qualy Pole Cat GTS Light 🔥☝🏼 Comenzamos la 2da fecha con pie derecho, cerrando la clasificación con P1 para el equipo en GTS y GTS Light.</p>
+          <time>5 DE JUNIO DE 2026</time></div>
+      </article>
+      <article class="igp">
+        <header class="igp-h"><img src="img/logo_sm83.png" alt=""><div><b>sebastianmerchan83</b><span>GT Challenge de las Américas</span></div><a href="https://www.instagram.com/p/DY57zByjU_i/" target="_blank" rel="noopener" aria-label="Abrir en Instagram">↗</a></header>
+        <div class="igp-media"><div class="igp-track"><img src="img/igp/DY57zByjU_i_0.jpg" alt="Slide 1 de 6" loading="lazy"><img src="img/igp/DY57zByjU_i_1.jpg" alt="Slide 2 de 6" loading="lazy"><img src="img/igp/DY57zByjU_i_2.jpg" alt="Slide 3 de 6" loading="lazy"><img src="img/igp/DY57zByjU_i_3.jpg" alt="Slide 4 de 6" loading="lazy"><img src="img/igp/DY57zByjU_i_4.jpg" alt="Slide 5 de 6" loading="lazy"><img src="img/igp/DY57zByjU_i_5.jpg" alt="Slide 6 de 6" loading="lazy"></div>
+          <button type="button" class="igp-prev" aria-label="Anterior">‹</button><button type="button" class="igp-next" aria-label="Siguiente">›</button><span class="igp-n">1/6</span></div>
+        <div class="igp-bar"><span class="igp-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.1-6.6A8.4 8.4 0 0 1 20.5 11.5Zm0 0L21.5 20l-4-1.7"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.5M21.5 3 14.5 21l-4.5-6.5L3 10z"/></svg></span><span class="igp-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="igp-ic igp-r"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg></span></div>
+        <div class="igp-txt"><b>258 Me gusta</b> · 6 comentarios
+          <p><b>sebastianmerchan83</b> Hasta que esté hecho. Cero excusas, puro enfoque. Recta final para los 500 km de Panamá. Vamos con todo 🇵🇦🔥</p>
+          <time>28 DE MAYO DE 2026</time></div>
+      </article>
     </div>
 
     <div class="reel-row reveal">
@@ -1971,5 +2032,17 @@
   new IntersectionObserver(es=>es.forEach(en=>{visible=en.isIntersecting; if(visible) go(idx); else {clearTimeout(timer); stopAll(null);}}),{threshold:.35}).observe(st);
   addEventListener('resize',layout); layout();
 })();
+</script>
+
+<script>
+/* posts estilo Instagram */
+document.querySelectorAll('.igp').forEach(pt=>{
+  const tr=pt.querySelector('.igp-track'), dots=[...pt.querySelectorAll('.igp-dots i')], n=dots.length, cnt=pt.querySelector('.igp-n'), pv=pt.querySelector('.igp-prev'), nx=pt.querySelector('.igp-next');
+  const upd=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); cnt.textContent=(i+1)+'/'+n; pv.disabled=i===0; nx.disabled=i===n-1;};
+  tr.addEventListener('scroll',()=>{clearTimeout(tr._t); tr._t=setTimeout(upd,60);},{passive:true});
+  pv.addEventListener('click',()=>tr.scrollBy({left:-tr.clientWidth,behavior:'smooth'}));
+  nx.addEventListener('click',()=>tr.scrollBy({left:tr.clientWidth,behavior:'smooth'}));
+  upd();
+});
 </script>
 </body></html>
