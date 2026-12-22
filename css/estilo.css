@@ -342,6 +342,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.st-v{height:min(62vw,60svh)}.st-tabs i{display:none}}
 @media(max-width:700px){.st-v{height:min(78vw,60svh)}}
 
+/* logos para la reunión */
+.st-log{display:flex;align-items:center;gap:10px;padding-block:6px 18px}
+.st-log span{font:600 1.2rem/1.2 var(--font-sub);margin-right:12px}
+.st-log button{display:grid;place-items:center;width:148px;height:76px;padding:0;border:1.5px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(255,255,255,.06);cursor:pointer;transition:background .25s,border-color .25s}
+.st-log img{grid-area:1/1;max-width:104px;max-height:50px;transition:opacity .25s}.st-log .o,.st-log [aria-pressed=true] .c{opacity:0}.st-log [aria-pressed=true] .o{opacity:1}
+.st-log button:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}.st-log [aria-pressed=true],.st-log [aria-pressed=true]:hover{background:#fff;border-color:#fff}.st-log :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){.st-log{flex-wrap:wrap;padding-block:0 14px}.st-log span{flex:0 0 100%;margin:0}.st-log button{flex:1;width:auto;height:64px}.st-log img{max-height:42px}}
+
 /* vestuario y complementarios */
 .st-mk.c,.st-mk.b{mix-blend-mode:normal}
 .st-h{margin-top:clamp(64px,8vw,110px);margin-bottom:clamp(18px,2.4vw,30px)}
