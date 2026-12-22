@@ -115,7 +115,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});lb.addEventListene
     return{o:claro?cambia(cv,(d,i)=>{d[i]=16;d[i+1]=21;d[i+2]=28}):cv,c:cambia(cv,(d,i)=>{const M=Math.max(d[i],d[i+1],d[i+2]),m=Math.min(d[i],d[i+1],d[i+2]),v=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if((M-m<60&&v<150)||v<72)bl(d,i)}),b:cambia(cv,bl)}};
   const texto=ls=>{const o=lienzo(1,1),x=o.getContext('2d'),F='600 150px Oswald,"Arial Narrow",sans-serif';x.font=F;const w=Math.max(...ls.map(l=>x.measureText(l).width))+30;o.width=w;o.height=ls.length*168+50;x.font=F;x.fillStyle='#10151c';x.textAlign='center';x.textBaseline='middle';ls.forEach((l,i)=>x.fillText(l,o.width/2,109+i*168));const c=recorta(o),b=cambia(c,(d,i)=>{d[i]=d[i+1]=d[i+2]=255});return{o:c,c:b,b}};
   /* la marca es una sola para todos los estudios */
-  let name='',logo=null,op=[];const todos=[];
+  let name='',logo=null,logo2=null,op=[];const todos=[];
   const prepara=()=>{const t=(name||'Tu marca').toUpperCase(),w=t.split(/\s+/);op=[texto([t])];for(let i=1;i<w.length;i++)op.push(texto([w.slice(0,i).join(' '),w.slice(i).join(' ')]))};
   const marca=()=>{if(!logo)prepara();todos.forEach(s=>s.pinta())};
   const M0='El logo solo se ve en tu pantalla, no se envía a nadie.',msg=t=>$$('.st-marca p').forEach(p=>p.textContent=t);
@@ -128,22 +128,24 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});lb.addEventListene
       const ui=u|0,vi=v|0,fu=u-ui,fv=v-vi,t=(vi*sw+ui)*4,l=t+sw*4,a0=s[t+3]*(1-fu)*(1-fv),a1=s[t+7]*fu*(1-fv),a2=s[l+3]*(1-fu)*fv,a3=s[l+7]*fu*fv,al=a0+a1+a2+a3;if(!al)continue;
       for(let c=0;c<3;c++)o[i+c]=(s[t+c]*a0+s[t+4+c]*a1+s[l+c]*a2+s[l+4+c]*a3)/al;o[i+3]=al}
     x.putImageData(im,0,0)};
-  /* logos listos para una reunión: ?para=grupo-ortiz (alto: tamaño de letra de cada versión, para elegir la que más se lee) */
+  /* logos listos para una reunión: ?para=grupo-ortiz (dos marcas del mismo grupo: juntas, la primera en los espacios Platino y Oro y la otra en los demás; alto: tamaño de letra de cada versión, para elegir la que más se lee) */
   const PARA={'grupo-ortiz':[{n:'Grupo Ortiz',l:[['go-corp',330]]},{n:'Bike Shop',l:[['bike-shop',125],['bike-shop-h',97]]}]};
-  const marcas=PARA[new URLSearchParams(location.search).get('para')]||[],elegida=n=>$$('.st-log button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));
+  const MENOR=new Set(['plata','bronce','hombro','manga','pierna','visera','camiseta','botella','guantes']);
+  const solas=PARA[new URLSearchParams(location.search).get('para')]||[],[M1,M2]=solas,
+    marcas=(M2?[[M1,M2],[M2,M1]].map(([a,b])=>({n:`${a.n} y ${b.n}`,a,b,d:`${a.n} en los espacios principales y ${b.n} en los demás.`})):[]).concat(solas.map(m=>({n:m.n,a:m,d:`Solo ${m.n}, en todos los espacios.`}))),elegida=n=>{$$('.st-log button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));if(!n)$$('.st-log p').forEach(p=>p.textContent='')};
   const abre=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const o=lienzo(i.naturalWidth,i.naturalHeight);o.getContext('2d').drawImage(i,0,0);ok(o)};i.onerror=no;i.src=`img/marcas/${f}.webp`});
   const blanco=c=>{const o=lienzo(c.width,c.height),x=o.getContext('2d');x.drawImage(c,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);return o};
-  marcas.forEach(m=>m.v=Promise.all(m.l.map(async([f,alto])=>{const [o,c]=await Promise.all([abre(f+'-o'),abre(f+'-c')]);return{o,c,b:blanco(o),alto}})));
-  const elige=m=>m.v.then(v=>{logo=v;name=m.n;$$('.st-marca input').forEach(i=>i.value='');elegida(m.n);msg(`Mostrando ${m.n} en todos los espacios.`);marca()}).catch(()=>msg('No se pudo cargar ese logo. Revisa la conexión y vuelve a intentarlo.'));
+  solas.forEach(m=>m.v=Promise.all(m.l.map(async([f,alto])=>{const [o,c]=await Promise.all([abre(f+'-o'),abre(f+'-c')]);return{o,c,b:blanco(o),alto}})));
+  const elige=m=>Promise.all([m.a.v,m.b&&m.b.v]).then(([v,w])=>{logo=v;logo2=w||null;name=m.n;$$('.st-marca input').forEach(i=>i.value='');elegida(m.n);$$('.st-log p').forEach(p=>p.textContent=m.d);msg(`Mostrando ${m.n}.`);marca()}).catch(()=>msg('No se pudo cargar ese logo. Revisa la conexión y vuelve a intentarlo.'));
 
   E.forEach(st=>{const cfg=JSON.parse($('script',st).textContent),W0=cfg.W,Z=cfg.z,V=$('.st-v',st),C=$('.st-c',st),T=$('.st-tabs',st),tabs=$$('button',T),mk=$$('.st-mk',st),cl=$$('.st-cl',st),I=$('.st-img',st);
     let cur='',esc=1,tp,tour=null,vivo=false,t1,hecho=calm,paso=0;const listo=new Set(),dato=m=>Z[m.dataset.k].m[m.dataset.m],orden=[...Object.keys(Z).filter(Boolean),''];
     const cam=()=>{const z=Z[cur].cam,vw=V.clientWidth,vh=V.clientHeight,u=vw/W0,p=Math.min(vw/z.w,vh/z.h),k=p/u;esc=p;
       let X=vw/2-z.c[0]*p;if(cur&&W0*p>vw)X=Math.min(0,Math.max(vw-W0*p,X));C.style.transform=`translate(${X}px,${vh/2-z.c[1]*p}px) scale(${k})`;C.style.setProperty('--inv',cur?1:1/k);C.classList.toggle('cerca',!!cur);};
     const ver=()=>{const propia=!!(logo||name);mk.concat(cl).forEach(e=>e.classList.toggle('ver',propia||listo.has(e.dataset.k)));
-      $$('.st-txt a',st).forEach(a=>{a.dataset.h=a.dataset.h||a.href;a.href=a.dataset.h+(name?encodeURIComponent(` Mi marca es ${name}.`):'')})};
+      $$('.st-txt a',st).forEach(a=>{a.dataset.h=a.dataset.h||a.href;a.href=a.dataset.h+(name?encodeURIComponent(logo2?` Mis marcas son ${name}.`:` Mi marca es ${name}.`):'')})};
     const H0=+I.getAttribute('height'),pinta=solo=>{mk.forEach(m=>{if(solo&&m.dataset.k!==solo)return;const z=dato(m),[a,b]=z.s,X=z.q.map(p=>p[0]),Y=z.q.map(p=>p[1]),x0=Math.min(...X),y0=Math.min(...Y),bw=Math.max(...X)-x0,bh=Math.max(...Y)-y0,P=Math.min(esc*(devicePixelRatio||1),1500/Math.max(bw,bh));
-      const L=(i,j)=>Math.hypot(X[i]-X[j],Y[i]-Y[j])*P,s=lienzo(Math.max(L(0,1),L(3,2)),Math.max(L(0,3),L(1,2))),x=s.getContext('2d'),f=i=>Math.min(a/i.width,b/i.height)*(z.e||1)*.98,g=c=>f(c.o)*(c.alto||1),i=(logo||op).reduce((p,c)=>g(c)>g(p)?c:p)[z.t],k=f(i);
+      const L=(i,j)=>Math.hypot(X[i]-X[j],Y[i]-Y[j])*P,s=lienzo(Math.max(L(0,1),L(3,2)),Math.max(L(0,3),L(1,2))),x=s.getContext('2d'),f=i=>Math.min(a/i.width,b/i.height)*(z.e||1)*.98,g=c=>f(c.o)*(c.alto||1),i=((logo2&&MENOR.has(m.dataset.k)?logo2:logo)||op).reduce((p,c)=>g(c)>g(p)?c:p)[z.t],k=f(i);
       x.setTransform(s.width/a,0,0,s.height/b,0,0);x.imageSmoothingQuality='high';x.drawImage(i,(a-i.width*k)/2,(b-i.height*k)/2,i.width*k,i.height*k);
       const w=m.width=Math.ceil(bw*P)+2,h=m.height=Math.ceil(bh*P)+2;calca(m,s,z.q.map(([p,q])=>[(p-x0)*P+1,(q-y0)*P+1]),w,h);
       Object.assign(m.style,{left:(x0-1/P)/W0*100+'%',top:(y0-1/P)/H0*100+'%',width:w/P/W0*100+'%',height:h/P/H0*100+'%'})});ver()};
@@ -154,13 +156,14 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});lb.addEventListene
     const sigue=()=>{if(hecho)return;st.classList.add('tour');ir(orden[paso]);if(!orden[paso++]){parar();return}tour=setTimeout(sigue,5200)};
     tabs.concat($$('.st-dot',st)).forEach(b=>b.addEventListener('click',()=>{parar();ir(b.dataset.k)}));
     if(marcas.length){const g=document.createElement('div');g.className='st-log';g.setAttribute('role','group');g.setAttribute('aria-label','Elegir el logo que se muestra');g.classList.add('wrap');
-      g.innerHTML='<span>Elige el logo</span>'+marcas.map(m=>`<button type="button" data-n="${m.n}" aria-pressed="false" aria-label="Ver el logo de ${m.n}">${['c','o'].map(t=>`<img class="${t}" src="img/marcas/${m.l[0][0]}-${t}.webp" alt="">`).join('')}</button>`).join('');V.before(g);
+      const par=(m,k)=>['c','o'].map(t=>`<img class="${t}${k}" src="img/marcas/${m.l[0][0]}-${t}.webp" alt="">`).join('');
+      g.innerHTML='<span>Elige el logo</span>'+marcas.map(m=>`<button type="button" data-n="${m.n}" aria-pressed="false" aria-label="Ver ${m.b?`${m.a.n} como marca principal y ${m.b.n} como secundaria`:`solo ${m.n}`}"${m.b?' class="dos"':''}>${m.b?`<i>${par(m.a,'')}</i><i>${par(m.b,'')}</i>`:par(m.a,'')}</button>`).join('')+'<p aria-live="polite"></p>';V.before(g);
       $$('button',g).forEach((b,i)=>b.addEventListener('click',()=>elige(marcas[i])))}
     const F=$('.st-marca',st),inp=$('input[type=text]',F),file=$('input[type=file]',F),sube=()=>V.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
     F.addEventListener('submit',e=>{e.preventDefault();inp.blur();sube()});inp.addEventListener('focus',parar);file.addEventListener('click',parar);
-    inp.addEventListener('input',()=>{name=inp.value.trim();logo=null;elegida();$$('.st-marca input[type=text]').forEach(i=>{if(i!==inp)i.value=inp.value});$$('.st-marca input[type=file]').forEach(i=>i.value='');msg(M0);marca()});
+    inp.addEventListener('input',()=>{name=inp.value.trim();logo=logo2=null;elegida();$$('.st-marca input[type=text]').forEach(i=>{if(i!==inp)i.value=inp.value});$$('.st-marca input[type=file]').forEach(i=>i.value='');msg(M0);marca()});
     file.addEventListener('change',()=>{const f=file.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);
-      i.onload=()=>{const w=i.naturalWidth||600,h=i.naturalHeight||300,k=Math.min(2,900/Math.max(w,h)),o=lienzo(w*k,h*k);o.getContext('2d').drawImage(i,0,0,o.width,o.height);logo=[versiones(o)];name='';$$('.st-marca input[type=text]').forEach(i=>i.value='');elegida();marca();msg('Listo: tu logo ya está en todos los espacios. No se envía a nadie.');URL.revokeObjectURL(u);sube()};
+      i.onload=()=>{const w=i.naturalWidth||600,h=i.naturalHeight||300,k=Math.min(2,900/Math.max(w,h)),o=lienzo(w*k,h*k);o.getContext('2d').drawImage(i,0,0,o.width,o.height);logo=[versiones(o)];logo2=null;name='';$$('.st-marca input[type=text]').forEach(i=>i.value='');elegida();marca();msg('Listo: tu logo ya está en todos los espacios. No se envía a nadie.');URL.revokeObjectURL(u);sube()};
       i.onerror=()=>{msg('No pudimos leer ese archivo. Prueba con una imagen PNG, JPG o SVG.');URL.revokeObjectURL(u)};i.src=u});
     const quieto=()=>{C.style.transition='none';cam();void C.offsetWidth;C.style.transition=''};quieto();addEventListener('resize',()=>{quieto();clearTimeout(tp);tp=setTimeout(pinta,200)});todos.push({pinta});
     new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!vivo){vivo=true;st.classList.add('vivo');if(!hecho)tour=setTimeout(sigue,4200)}else if(!hecho&&!tour)tour=setTimeout(sigue,900)}else if(tour){clearTimeout(tour);tour=null}},{threshold:.45}).observe(V)});

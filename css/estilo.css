@@ -348,7 +348,10 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .st-log button{display:grid;place-items:center;width:148px;height:76px;padding:0;border:1.5px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(255,255,255,.06);cursor:pointer;transition:background .25s,border-color .25s}
 .st-log img{grid-area:1/1;max-width:104px;max-height:50px;transition:opacity .25s}.st-log .o,.st-log [aria-pressed=true] .c{opacity:0}.st-log [aria-pressed=true] .o{opacity:1}
 .st-log button:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}.st-log [aria-pressed=true],.st-log [aria-pressed=true]:hover{background:#fff;border-color:#fff}.st-log :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:700px){.st-log{flex-wrap:wrap;padding-block:0 14px}.st-log span{flex:0 0 100%;margin:0}.st-log button{flex:1;width:auto;height:64px}.st-log img{max-height:42px}}
+.st-log .dos{grid-template-columns:auto auto;justify-content:center;gap:20px;width:206px}.st-log i{display:grid;place-items:center}.st-log i+i img{max-width:52px;max-height:26px}
+.st-log p{margin:0 0 0 12px;max-width:30ch;font-size:.95rem;line-height:1.4;color:rgba(243,239,230,.78)}
+@media(max-width:1100px){.st-log{flex-wrap:wrap}.st-log button{width:126px}.st-log .dos{width:184px;gap:12px}.st-log img{max-width:88px}.st-log span,.st-log p{flex:0 0 100%;max-width:none;margin:0}}
+@media(max-width:700px){.st-log{display:grid;grid-template-columns:1fr 1fr;padding-block:0 14px}.st-log span,.st-log p{grid-column:1/-1}.st-log button,.st-log .dos{width:auto;height:64px}.st-log .dos{gap:12px}.st-log img{max-height:42px;max-width:92px}.st-log i+i img{max-width:44px;max-height:22px}}
 
 /* vestuario y complementarios */
 .st-mk.c,.st-mk.b{mix-blend-mode:normal}
