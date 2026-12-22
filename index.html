@@ -810,6 +810,43 @@
 
   @media (min-width:700px){ .timeline{min-width:0;} .tl-item{padding:0 8px;} }
   @media (max-width:900px) and (orientation:portrait){ .cover{height:auto;min-height:0;aspect-ratio:16/9;} }
+
+  /* ============ PASADA EDITORIAL (dic 2026): títulos más anchos y cortos, subtítulos legibles ============ */
+  :root{--font-sub:'Oswald','Arial Narrow',sans-serif;}
+  section{padding:96px 0;}
+  .section-head{max-width:none;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(1.75rem,2.75vw,2.55rem);line-height:1.1;letter-spacing:.012em;margin-top:16px;max-width:30ch;}
+  .section-head .lede{margin-top:20px;font-size:1.05rem;line-height:1.7;max-width:64ch;}
+  #quien-es h2{font-size:clamp(1.55rem,2.1vw,2rem)!important;line-height:1.12;}
+  /* subtítulos y tarjetas: tipografía condensada, más legible en tamaños chicos */
+  h3,h4{font-family:var(--font-sub);font-weight:600;letter-spacing:.025em;line-height:1.15;}
+  .ctype-inner h4,.helmet-card .htext h4,.tri-col .lbl,.fv-copy .lbl,.platform-card .ph b,.suit-card .cap,
+  .compare-table thead th,.compare-table .grp td,.value-table tfoot td:first-child{font-family:var(--font-sub);font-weight:600;letter-spacing:.03em;}
+  .ctype-inner h4{font-size:1.3rem;}
+  .milestone-copy h3{font-size:clamp(1.5rem,2vw,1.9rem);margin-bottom:14px;}
+  .milestone-copy .quote{font-family:var(--font-body);font-style:italic;font-weight:600;font-size:1.08rem;line-height:1.5;text-transform:none;letter-spacing:0;}
+  /* los nombres de los planes y los títulos de cierre conservan la tipografía de marca */
+  .tier h3,.legend-tier h3{font-family:var(--font-display);letter-spacing:.01em;}
+
+  /* portada: foto nocturna oscurecida + logo blanco */
+  .cover-v2{align-items:center;height:72svh;min-height:480px;}
+  .cover-v2 .cv-bg{filter:brightness(.32) saturate(1.1) blur(2px);transform:scale(1.04);}
+  .cover-v2::before{content:"";position:absolute;inset:0;z-index:1;background:
+    radial-gradient(42% 55% at 50% 48%,rgba(255,90,31,.28),transparent 70%),
+    linear-gradient(180deg,rgba(9,12,16,.55),transparent 30%,transparent 70%,var(--ink));}
+  .cover-v2 .cv-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .cover-v2 .cv-logo{position:relative;inset:auto;object-fit:contain;width:clamp(180px,22vw,300px);height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6));}
+  .cover-v2 .cv-tag{font-family:var(--font-body);font-weight:700;font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--paper);
+    padding:10px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(9,12,16,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  /* tarjeta "Próximo objetivo": título en tipografía condensada */
+  @media (max-width:900px) and (orientation:portrait){ .cover-v2{aspect-ratio:auto;height:62svh;min-height:420px;} }
+  .hero img.bg{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%);}
+  .tri-col .big{font-family:var(--font-sub);font-weight:600;font-size:1.7rem;letter-spacing:.02em;line-height:1.1;}
+  @media (max-width:640px){
+    section{padding:72px 0;}
+    .section-head{margin-bottom:36px;}
+    .section-head h2{font-size:clamp(1.2rem,5.3vw,1.55rem);line-height:1.14;max-width:none;}
+  }
 </style>
 
 <div id="progress"></div>
@@ -833,8 +870,12 @@
   <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
 </header>
 
-<section class="cover">
-  <img src="img/cover_gradient.jpg" alt="SM83 — Sebastián Merchán">
+<section class="cover cover-v2">
+  <img class="cv-bg" src="img/scene_noche_parrilla.jpg" alt="">
+  <div class="cv-inner">
+    <img class="cv-logo" src="img/logo_sm83_white.png" alt="SM83 — Sebastián Merchán">
+    <span class="cv-tag">Propuesta comercial 2027</span>
+  </div>
 </section>
 
 <!-- ================= HERO ================= -->
