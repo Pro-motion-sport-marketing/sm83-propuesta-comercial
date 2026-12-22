@@ -849,7 +849,8 @@
     radial-gradient(60% 70% at 50% 50%,rgba(9,12,16,.15),rgba(9,12,16,.55) 75%),
     linear-gradient(180deg,rgba(9,12,16,.6),transparent 28%,transparent 62%,var(--ink));}
   .cv-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px;max-width:1160px;padding:0 20px;}
-  .cover-v2 .cv-tag{margin-top:-18px;}
+  .cover-v2 .cv-tag{margin-top:-14px;font-family:var(--font-stat);font-weight:700;font-style:normal;font-size:clamp(1.35rem,2.6vw,2.1rem);letter-spacing:.04em;text-transform:uppercase;color:var(--paper);background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 6px 24px rgba(0,0,0,.55);}
+  .cover-v2 .cv-tag b{color:var(--gold);font-weight:700;}
   .cv-link{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border-radius:999px;text-decoration:none;
     font-family:var(--font-body);font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--paper);
     background:rgba(9,12,16,.42);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -861,6 +862,41 @@
   @media (prefers-reduced-motion:reduce){.cv-link{animation:none;opacity:1;transform:none;}}
   @media (max-width:640px){.cover-v2{height:auto;min-height:92svh;padding:90px 0 60px;}.cv-links{gap:8px;}.cv-link{font-size:.74rem;padding:8px 13px 8px 10px;}}
   .tri-col .big{font-family:var(--font-sub);font-weight:600;font-size:1.7rem;letter-spacing:.02em;line-height:1.1;}
+
+  /* ============ CARRUSEL DE FORMATOS (estilo Pro Motion) ============ */
+  #contenido{overflow:hidden;}
+  .fmt{margin-top:8px;margin-bottom:72px;}
+  .fmt-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 30px;max-width:980px;}
+  .fmt-tabs button{font-family:var(--font-body);font-size:.82rem;font-weight:600;color:var(--paper-dim);background:transparent;border:1px solid var(--line-strong);
+    padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .2s;}
+  .fmt-tabs button:hover{color:var(--paper);border-color:rgba(255,255,255,.4);}
+  .fmt-tabs button.on{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .fmt-stage{position:relative;height:calc(var(--cw) * 16 / 9 + 20px);--cw:clamp(230px,22vw,310px);perspective:1400px;overflow:visible;touch-action:pan-y;}
+  .fmt-item{position:absolute;left:50%;top:0;width:var(--cw);aspect-ratio:9/16;margin-left:calc(var(--cw) / -2);border-radius:18px;overflow:hidden;background:#000;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.7);cursor:pointer;transition:transform .6s cubic-bezier(.2,.75,.25,1),opacity .5s,filter .5s;will-change:transform;}
+  .fmt-item video,.fmt-item .fmt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .fmt-item .fmt-bgimg{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(22px) brightness(.55);}
+  .fmt-item[data-k="i"] .fmt-img{object-fit:contain;}
+  .fmt-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 58%,rgba(0,0,0,.88));pointer-events:none;}
+  .fmt-tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--orange);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;}
+  .fmt-cap{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;}
+  .fmt-t{font-family:var(--font-sub);font-weight:600;font-size:1.25rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;color:#fff;}
+  .fmt-m{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.78rem;color:rgba(255,255,255,.85);}
+  .fmt-m svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:2;}
+  .fmt-m b{color:var(--gold);font-weight:800;}
+  .fmt-m a{margin-left:auto;color:#fff;text-decoration:none;font-weight:700;font-size:.74rem;opacity:0;transition:opacity .3s;}
+  .fmt-item.on .fmt-m a{opacity:1;}
+  .fmt-m a:hover{color:var(--gold);}
+  .fmt-snd{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;font-size:15px;cursor:pointer;display:none;}
+  .fmt-item.on[data-k="v"] .fmt-snd{display:block;}
+  .fmt-item:not(.on) .fmt-cap,.fmt-item:not(.on) .fmt-tag{opacity:.0;transition:opacity .3s;}
+  .fmt-item.on .fmt-cap,.fmt-item.on .fmt-tag{opacity:1;transition:opacity .4s .15s;}
+  .fmt-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;}
+  .fmt-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--panel-2);color:var(--paper);font-size:22px;line-height:1;cursor:pointer;}
+  .fmt-nav button:hover{border-color:var(--orange);color:var(--orange);}
+  .fmt-count{font-family:var(--font-sub);font-size:.95rem;letter-spacing:.08em;color:var(--muted);min-width:64px;text-align:center;}
+  @media (max-width:640px){.fmt-stage{--cw:min(68vw,270px);}.fmt-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;margin-left:-4px;margin-right:-4px;scrollbar-width:none;}.fmt-tabs button{flex:0 0 auto;}}
+  @media (prefers-reduced-motion:reduce){.fmt-item{transition:none;}}
   @media (max-width:640px){
     section{padding:72px 0;}
     .section-head{margin-bottom:36px;}
@@ -893,7 +929,7 @@
   <video class="cv-bg" src="videos/portada_loop.mp4" poster="img/portada_loop_poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="cv-inner">
     <img class="cv-logo" src="img/logo_sm83_white.png" alt="SM83 — Sebastián Merchán">
-    <span class="cv-tag">Propuesta comercial 2027</span>
+    <span class="cv-tag">Propuesta comercial <b>2027</b></span>
     <nav class="cv-links" aria-label="Accesos rápidos">
       <a class="cv-link" href="#trayectoria" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5"/><path d="M4 5h12l-2 4 2 4H4"/></svg><span>Trayectoria</span></a>
       <a class="cv-link" href="#impacto" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Impacto</span></a>
@@ -1147,17 +1183,99 @@
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow"><span class="num">05</span> Contenido de alto impacto</div>
-      <h2>Seis formatos de producción de alto impacto, con ejemplos reales.</h2>
-      <p class="lede">433 piezas de contenido en el último período (+162%), con más del 60% de apariciones de marca. Cada formato, con un ejemplo real tomado directamente del trabajo de Pro Motion Sport Marketing.</p>
+      <h2>Seis formatos de alto impacto, con piezas reales.</h2>
+      <p class="lede">433 piezas de contenido en el último período (+162%), con más del 60% de apariciones de marca. Elige un formato y mira cada pieza tal como se publicó, con sus resultados reales.</p>
     </div>
 
-    <div class="content-types reveal">
-      <a class="ctype ctype-graphic" href="https://www.instagram.com/p/DRlSxYwjL8K/" target="_blank" rel="noopener"><div class="gwrap"><img src="img/reels/DRlSxYwjL8K.jpg" alt="Publicación real de diseño gráfico"></div><div class="ctype-inner"><span class="real-tag">Real · @sebastianmerchan83</span><div class="n">01</div><h4>Diseño gráfico</h4><p>Arte de previa para la final en Costa Rica. Clic para ver en Instagram ↗</p></div></a>
-      <a class="ctype ctype-graphic" href="https://www.instagram.com/p/DY57zByjU_i/" target="_blank" rel="noopener"><div class="gwrap"><img src="img/reels/DY57zByjU_i.jpg" alt="Publicación real de fotografía de alto impacto"></div><div class="ctype-inner"><span class="real-tag">Real · @sebastianmerchan83</span><div class="n">02</div><h4>Fotografía de alto impacto</h4><p>Recta final rumbo a los 500KM de Panamá. Clic para ver en Instagram ↗</p></div></a>
-      <div class="ctype ctype-graphic"><div class="gwrap"><video controls preload="metadata" playsinline poster="img/reels/DZLvMutpJzJ.jpg"><source src="videos/DZLvMutpJzJ.mp4" type="video/mp4"></video></div><div class="ctype-inner"><span class="real-tag">Real · @sebastianmerchan83</span><div class="n">03</div><h4>Video dinámico creativo</h4><p>"¡Llegamos a la pista!" — 53.776 reproducciones. <a href="https://www.instagram.com/p/DZLvMutpJzJ/" target="_blank" rel="noopener" style="color:var(--gold);">Ver en Instagram ↗</a></p></div></div>
-      <div class="ctype ctype-graphic"><div class="gwrap"><video controls preload="metadata" playsinline poster="img/reels/DZWNfLzt_1q.jpg"><source src="videos/DZWNfLzt_1q.mp4" type="video/mp4"></video></div><div class="ctype-inner"><span class="real-tag">Real · @sebastianmerchan83</span><div class="n">04</div><h4>Cobertura en tiempo real</h4><p>Crónica en vivo del accidente y la remontada en Guyana. <a href="https://www.instagram.com/p/DZWNfLzt_1q/" target="_blank" rel="noopener" style="color:var(--gold);">Ver en Instagram ↗</a></p></div></div>
-      <div class="ctype ctype-graphic"><div class="gwrap"><video controls preload="metadata" playsinline poster="img/reels/DWHePZqiOEg.jpg"><source src="videos/DWHePZqiOEg.mp4" type="video/mp4"></video></div><div class="ctype-inner"><span class="real-tag">Real · @sebastianmerchan83</span><div class="n">05</div><h4>Storytelling</h4><p>"La meta es la Triple Corona" — la narrativa de la temporada 2026. <a href="https://www.instagram.com/p/DWHePZqiOEg/" target="_blank" rel="noopener" style="color:var(--gold);">Ver en Instagram ↗</a></p></div></div>
-      <a class="ctype" href="#dinamicas-videos"><img src="img/reels/DbrNokMJ_OE.jpg" alt="Ejemplos reales de dinámicas de marca"><div class="ctype-inner"><div class="n">06</div><h4>Dinámicas de marca</h4><p>3 ejemplos reales de integración de marca — ver más abajo ↓</p></div></a>
+    <div class="fmt reveal" aria-roledescription="carrusel">
+      <div class="fmt-tabs" role="tablist"><button type="button" data-f="Video dinámico">Video dinámico</button><button type="button" data-f="Cobertura en tiempo real">Cobertura en tiempo real</button><button type="button" data-f="Storytelling">Storytelling</button><button type="button" data-f="Diseño gráfico">Diseño gráfico</button><button type="button" data-f="Fotografía">Fotografía</button><button type="button" data-f="Contenido de marca">Contenido de marca</button></div>
+      <div class="fmt-stage">
+      <div class="fmt-item" data-f="Video dinámico" data-k="v" data-start="5" style="--i:0">
+        <video muted playsinline preload="none" poster="img/fmt/DZLvMutpJzJ.jpg" data-src="videos/DZLvMutpJzJ.mp4"></video>
+        <span class="fmt-tag">Video dinámico</span>
+        <div class="fmt-cap"><div class="fmt-t">¡Llegamos a la pista!</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>53.813</b> reproducciones<a href="https://www.instagram.com/p/DZLvMutpJzJ/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Video dinámico" data-k="v" style="--i:1">
+        <video muted playsinline preload="none" poster="img/fmt/DT9R3TkDX_-.jpg" data-src="videos/fmt/DT9R3TkDX_-.mp4"></video>
+        <span class="fmt-tag">Video dinámico</span>
+        <div class="fmt-cap"><div class="fmt-t">Así fue la temporada 2025</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>7.213</b> reproducciones<a href="https://www.instagram.com/p/DT9R3TkDX_-/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Cobertura en tiempo real" data-k="v" style="--i:2">
+        <video muted playsinline preload="none" poster="img/fmt/DR54jz4DE3f_0.jpg" data-src="videos/fmt/DR54jz4DE3f.mp4"></video>
+        <span class="fmt-tag">Cobertura en tiempo real</span>
+        <div class="fmt-cap"><div class="fmt-t">Accidente y 24 horas de reparación antes de la final</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>45.426</b> reproducciones<a href="https://www.instagram.com/p/DR54jz4DE3f/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Cobertura en tiempo real" data-k="v" style="--i:3">
+        <video muted playsinline preload="none" poster="img/reels/DZWNfLzt_1q.jpg" data-src="videos/DZWNfLzt_1q.mp4"></video>
+        <span class="fmt-tag">Cobertura en tiempo real</span>
+        <div class="fmt-cap"><div class="fmt-t">Del golpe a la remontada en los 500 km de Panamá</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>22.899</b> reproducciones<a href="https://www.instagram.com/p/DZWNfLzt_1q/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Storytelling" data-k="v" style="--i:4">
+        <video muted playsinline preload="none" poster="img/fmt/DRwxQcyDa8E.jpg" data-src="videos/fmt/DRwxQcyDa8E.mp4"></video>
+        <span class="fmt-tag">Storytelling</span>
+        <div class="fmt-cap"><div class="fmt-t">Rumbo a la gran final 2025</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>35.560</b> reproducciones<a href="https://www.instagram.com/p/DRwxQcyDa8E/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Storytelling" data-k="v" style="--i:5">
+        <video muted playsinline preload="none" poster="img/reels/DWHePZqiOEg.jpg" data-src="videos/DWHePZqiOEg.mp4"></video>
+        <span class="fmt-tag">Storytelling</span>
+        <div class="fmt-cap"><div class="fmt-t">La meta es la Triple Corona</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>14.212</b> reproducciones<a href="https://www.instagram.com/p/DWHePZqiOEg/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Diseño gráfico" data-k="i" style="--i:6">
+        <img class="fmt-bgimg" src="img/fmt/DR_ExmCjb7E_0.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DR_ExmCjb7E_0.jpg" alt="¡Campeones GT Challenge 2025!" loading="lazy">
+        <span class="fmt-tag">Diseño gráfico</span>
+        <div class="fmt-cap"><div class="fmt-t">¡Campeones GT Challenge 2025!</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>2.282</b> me gusta<a href="https://www.instagram.com/p/DR_ExmCjb7E/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Diseño gráfico" data-k="i" style="--i:7">
+        <img class="fmt-bgimg" src="img/fmt/DQA-ZUuDB3M_0.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DQA-ZUuDB3M_0.jpg" alt="Winners: victoria en El Jabalí" loading="lazy">
+        <span class="fmt-tag">Diseño gráfico</span>
+        <div class="fmt-cap"><div class="fmt-t">Winners: victoria en El Jabalí</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>3.146</b> me gusta<a href="https://www.instagram.com/p/DQA-ZUuDB3M/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Diseño gráfico" data-k="i" style="--i:8">
+        <img class="fmt-bgimg" src="img/fmt/DRlSxYwjL8K_0.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DRlSxYwjL8K_0.jpg" alt="Previa de la gran final en Costa Rica" loading="lazy">
+        <span class="fmt-tag">Diseño gráfico</span>
+        <div class="fmt-cap"><div class="fmt-t">Previa de la gran final en Costa Rica</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>608</b> me gusta<a href="https://www.instagram.com/p/DRlSxYwjL8K/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Diseño gráfico" data-k="i" style="--i:9">
+        <img class="fmt-bgimg" src="img/fmt/DVe_18ljmu9_0.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DVe_18ljmu9_0.jpg" alt="Lanzamiento de la temporada 2026" loading="lazy">
+        <span class="fmt-tag">Diseño gráfico</span>
+        <div class="fmt-cap"><div class="fmt-t">Lanzamiento de la temporada 2026</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>410</b> me gusta<a href="https://www.instagram.com/p/DVe_18ljmu9/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Fotografía" data-k="i" style="--i:10">
+        <img class="fmt-bgimg" src="img/reels/DY57zByjU_i.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/reels/DY57zByjU_i.jpg" alt="Recta final rumbo a los 500 km de Panamá" loading="lazy">
+        <span class="fmt-tag">Fotografía</span>
+        <div class="fmt-cap"><div class="fmt-t">Recta final rumbo a los 500 km de Panamá</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>258</b> me gusta<a href="https://www.instagram.com/p/DY57zByjU_i/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Fotografía" data-k="i" style="--i:11">
+        <img class="fmt-bgimg" src="img/fmt/DR-QcMLiWgq_1.jpg" alt="" loading="lazy"><img class="fmt-img" src="img/fmt/DR-QcMLiWgq_1.jpg" alt="Arrancan las 3 Horas de Costa Rica" loading="lazy">
+        <span class="fmt-tag">Fotografía</span>
+        <div class="fmt-cap"><div class="fmt-t">Arrancan las 3 Horas de Costa Rica</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><b>271</b> me gusta<a href="https://www.instagram.com/p/DR-QcMLiWgq/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Contenido de marca" data-k="v" style="--i:12">
+        <video muted playsinline preload="none" poster="img/fmt/DdUPnRiJkr5_0.jpg" data-src="videos/fmt/DdUPnRiJkr5.mp4"></video>
+        <span class="fmt-tag">Contenido de marca</span>
+        <div class="fmt-cap"><div class="fmt-t">Motul: rumbo al GP de Brasil de F1</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>157.689</b> reproducciones<a href="https://www.instagram.com/p/DdUPnRiJkr5/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      <div class="fmt-item" data-f="Contenido de marca" data-k="v" style="--i:13">
+        <video muted playsinline preload="none" poster="img/reels/DbrNokMJ_OE.jpg" data-src="videos/DbrNokMJ_OE.mp4"></video>
+        <span class="fmt-tag">Contenido de marca</span>
+        <div class="fmt-cap"><div class="fmt-t">Cambio de fluidos con Motul</div><div class="fmt-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>5.191</b> reproducciones<a href="https://www.instagram.com/p/DbrNokMJ_OE/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>
+        <button class="fmt-snd" type="button" aria-label="Activar sonido">🔇</button>
+      </div>
+      </div>
+      <div class="fmt-nav"><button type="button" class="fmt-prev" aria-label="Anterior">‹</button><span class="fmt-count"></span><button type="button" class="fmt-next" aria-label="Siguiente">›</button></div>
     </div>
 
     <div class="reel-row reveal">
@@ -1819,4 +1937,39 @@
 })();
 </script>
 
+
+<script>
+/* carrusel de formatos */
+(function(){
+  const root=document.querySelector('.fmt'); if(!root) return;
+  const items=[...root.querySelectorAll('.fmt-item')], tabs=[...root.querySelectorAll('.fmt-tabs button')];
+  const count=root.querySelector('.fmt-count'); const n=items.length; let idx=0, timer=null, visible=false, userHold=0;
+  function play(it){const v=it.querySelector('video'); if(!v) return; if(!v.src) v.src=v.dataset.src; v.currentTime=parseFloat(it.dataset.start||0); const p=v.play(); if(p) p.catch(()=>{});}
+  function stopAll(except){items.forEach(it=>{if(it===except) return; const v=it.querySelector('video'); if(v){v.pause(); v.muted=true; const b=it.querySelector('.fmt-snd'); if(b) b.textContent='🔇';}});}
+  function layout(){
+    const w=items[0].getBoundingClientRect().width||280, mob=innerWidth<640;
+    items.forEach((it,i)=>{let d=i-idx; if(d>n/2) d-=n; if(d<-n/2) d+=n; const a=Math.abs(d);
+      const x=d*w*(mob?.78:.7), sc=1-Math.min(a,3)*.12, ry=Math.max(-3,Math.min(3,d))*-16;
+      it.style.transform=`translateX(${x}px) scale(${sc}) rotateY(${ry}deg)`; it.style.zIndex=100-a;
+      it.style.opacity=a>(mob?1:3)?0:1; it.style.filter=a?`brightness(${1-Math.min(a,3)*.18})`:'none'; it.style.pointerEvents=a>(mob?1:3)?'none':'auto';
+      it.classList.toggle('on',d===0);});
+    const f=items[idx].dataset.f; tabs.forEach(t=>t.classList.toggle('on',t.dataset.f===f));
+    count.textContent=(idx+1)+' / '+n;
+  }
+  function go(i,user){idx=(i+n)%n; if(user) userHold=Date.now(); layout(); stopAll(items[idx]); clearTimeout(timer);
+    if(!visible) return; const it=items[idx];
+    if(it.dataset.k==='v'){play(it); const v=it.querySelector('video'); v.onended=()=>go(idx+1);}
+    else timer=setTimeout(()=>go(idx+1),4500);}
+  items.forEach((it,i)=>it.addEventListener('click',e=>{ if(e.target.closest('a,.fmt-snd')) return; if(i!==idx) go(i,true); }));
+  items.forEach(it=>{const b=it.querySelector('.fmt-snd'); if(b) b.addEventListener('click',e=>{e.stopPropagation(); const v=it.querySelector('video'); v.muted=!v.muted; b.textContent=v.muted?'🔇':'🔊';});});
+  tabs.forEach(t=>t.addEventListener('click',()=>{const j=items.findIndex(it=>it.dataset.f===t.dataset.f); if(j>=0) go(j,true);}));
+  root.querySelector('.fmt-prev').addEventListener('click',()=>go(idx-1,true));
+  root.querySelector('.fmt-next').addEventListener('click',()=>go(idx+1,true));
+  let sx=null; const st=root.querySelector('.fmt-stage');
+  st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  st.addEventListener('touchend',e=>{if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) go(idx+(dx<0?1:-1),true); sx=null;});
+  new IntersectionObserver(es=>es.forEach(en=>{visible=en.isIntersecting; if(visible) go(idx); else {clearTimeout(timer); stopAll(null);}}),{threshold:.35}).observe(st);
+  addEventListener('resize',layout); layout();
+})();
+</script>
 </body></html>
