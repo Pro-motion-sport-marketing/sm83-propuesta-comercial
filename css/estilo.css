@@ -315,8 +315,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .st-c::before{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:.9;transition:opacity 1.6s .75s ease}.st.vivo .st-c::before{opacity:0}
 .st-cl{opacity:0;transition:opacity .7s;max-width:none}.st-cl.ver{opacity:1}
 .st-mk{left:0;top:0;transform-origin:0 0;opacity:0;mix-blend-mode:multiply;transition:opacity .8s .15s}.st-mk.ver{opacity:.93}
-.st-svg{inset:0;width:100%;height:100%;overflow:visible}.st-svg .sh{fill:#000;fill-opacity:.7}.st-svg g{opacity:0;transition:opacity .8s}.st-svg g.on{opacity:1;transition-delay:.35s}
-.st-svg .ln{fill:none;stroke:var(--c);stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 7px var(--c))}.st-svg .on .ln{animation:trazo 1.5s .75s var(--e) forwards}
+.st-svg{inset:0;width:100%;height:100%;overflow:visible}.st-svg .sh{fill:#05070a;fill-opacity:.6}.st-svg g{opacity:0;transition:opacity .8s}.st-svg g.on{opacity:1;transition-delay:.35s}
+.st-svg .ln{fill:none;stroke:var(--c);stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 4px rgba(0,0,0,.55))}.st-svg .on .ln{animation:trazo 1.5s .75s var(--e) forwards}
 @keyframes trazo{to{stroke-dashoffset:0}}
 .st-luz{inset:0;overflow:hidden;mix-blend-mode:soft-light;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .st-luz i{position:absolute;inset:-10% auto -10% 0;width:26%;transform:translateX(-140%) skewX(-24deg);background:linear-gradient(90deg,transparent,#fff 45%,#fff 55%,transparent)}.st.pasa .st-luz i{animation:luz 1.7s .15s ease-in-out}
